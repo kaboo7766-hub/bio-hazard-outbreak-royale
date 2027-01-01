@@ -9,7 +9,7 @@
 
 AOutbreakRoyaleCharacter::AOutbreakRoyaleCharacter()
 {
-    PrimaryActorTick.bCanEverTick = false;
+    PrimaryActorTick.bCanEverTick = true;
     GetCapsuleComponent()->InitCapsuleSize(42.0f, 96.0f);
     SurvivalComponent = CreateDefaultSubobject<UOutbreakSurvivalComponent>(TEXT("SurvivalComponent"));
 
@@ -57,6 +57,23 @@ void AOutbreakRoyaleCharacter::Turn(float Value) { AddControllerYawInput(Value);
 void AOutbreakRoyaleCharacter::LookUp(float Value) { AddControllerPitchInput(Value); }
 void AOutbreakRoyaleCharacter::StartSprint()
 {
-    if (SurvivalComponent && SurvivalComponent->CanSprint()) GetCharacterMovement()->MaxWalkSpeed = SprintSpeed;
+    if (SurvivalComponent && SurvivalComponent->CanSprint())
+    {
+        SurvivalComponent->SetSprinting(true);
+        GetCharacterMovement()->MaxWalkSpeed = SprintSpeed;
+    }
 }
-void AOutbreakRoyaleCharacter::StopSprint() { GetCharacterMovement()->MaxWalkSpeed = WalkSpeed; }
+void AOutbreakRoyaleCharacter::StopSprint()
+{
+    if (SurvivalComponent) SurvivalComponent->SetSprinting(false);
+    GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
+}
+
+void AOutbreakRoyaleCharacter::Tick(float DeltaSeconds)
+{
+    Super::Tick(DeltaSeconds);
+    if (GetCharacterMovement()->MaxWalkSpeed == SprintSpeed && SurvivalComponent && !SurvivalComponent->CanSprint())
+    {
+        StopSprint();
+    }
+}
