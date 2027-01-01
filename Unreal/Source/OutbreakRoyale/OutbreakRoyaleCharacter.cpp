@@ -46,7 +46,16 @@ void AOutbreakRoyaleCharacter::BeginPlay()
 
 void AOutbreakRoyaleCharacter::HandleIncomingDamage(AActor* DamagedActor, float Damage, const UDamageType* DamageType, AController* InstigatedBy, AActor* DamageCauser)
 {
-    if (SurvivalComponent) SurvivalComponent->ApplyDamage(Damage);
+    float FinalDamage = Damage;
+    if (bIsBlocking && IsBlockingFrom(DamageCauser) && SurvivalComponent && SurvivalComponent->SpendStamina(BlockStaminaCostPerHit))
+    {
+        FinalDamage *= FMath::Clamp(BlockDamageMultiplier, 0.0f, 1.0f);
+    }
+    else if (bIsBlocking && (!SurvivalComponent || SurvivalComponent->GetStamina() < BlockStaminaCostPerHit))
+    {
+        bIsBlocking = false;
+    }
+    if (SurvivalComponent) SurvivalComponent->ApplyDamage(FinalDamage);
 }
 
 void AOutbreakRoyaleCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -62,6 +71,8 @@ void AOutbreakRoyaleCharacter::SetupPlayerInputComponent(UInputComponent* Player
     PlayerInputComponent->BindAction("Reload", IE_Pressed, this, &AOutbreakRoyaleCharacter::ReloadWeapon);
     PlayerInputComponent->BindAction("Melee", IE_Pressed, this, &AOutbreakRoyaleCharacter::MeleeAttack);
     PlayerInputComponent->BindAction("Dodge", IE_Pressed, this, &AOutbreakRoyaleCharacter::Dodge);
+    PlayerInputComponent->BindAction("Block", IE_Pressed, this, &AOutbreakRoyaleCharacter::StartBlock);
+    PlayerInputComponent->BindAction("Block", IE_Released, this, &AOutbreakRoyaleCharacter::StopBlock);
 }
 
 void AOutbreakRoyaleCharacter::MoveForward(float Value)
@@ -147,4 +158,22 @@ void AOutbreakRoyaleCharacter::Dodge()
     if (Direction.IsNearlyZero()) Direction = -GetActorForwardVector();
     LaunchCharacter(Direction * DodgeImpulse + FVector(0.0f, 0.0f, 90.0f), true, true);
     DodgeCooldown = DodgeDuration + 0.35f;
+}
+
+void AOutbreakRoyaleCharacter::StartBlock()
+{
+    if (SurvivalComponent && SurvivalComponent->GetStamina() >= BlockStaminaCostPerHit)
+        bIsBlocking = true;
+}
+
+void AOutbreakRoyaleCharacter::StopBlock()
+{
+    bIsBlocking = false;
+}
+
+bool AOutbreakRoyaleCharacter::IsBlockingFrom(AActor* DamageCauser) const
+{
+    if (!DamageCauser) return true;
+    const FVector ToAttacker = (DamageCauser->GetActorLocation() - GetActorLocation()).GetSafeNormal2D();
+    return FVector::DotProduct(GetActorForwardVector(), ToAttacker) >= 0.25f;
 }
