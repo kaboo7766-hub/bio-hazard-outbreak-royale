@@ -6,6 +6,7 @@
 
 class UOutbreakSurvivalComponent;
 class UOutbreakInventoryComponent;
+class UOutbreakWeaponComponent;
 
 class USpringArmComponent;
 class UCameraComponent;
@@ -27,6 +28,8 @@ protected:
     void LookUp(float Value);
     void StartSprint();
     void StopSprint();
+    void FireWeapon();
+    void ReloadWeapon();
 
     UPROPERTY(VisibleAnywhere, Category="Survival")
     TObjectPtr<UOutbreakSurvivalComponent> SurvivalComponent;
