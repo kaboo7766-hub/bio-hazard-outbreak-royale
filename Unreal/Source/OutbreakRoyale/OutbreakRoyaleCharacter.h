@@ -34,6 +34,12 @@ protected:
     UPROPERTY(VisibleAnywhere, Category="Survival")
     TObjectPtr<UOutbreakSurvivalComponent> SurvivalComponent;
 
+    UPROPERTY(VisibleAnywhere, Category="Inventory")
+    TObjectPtr<UOutbreakInventoryComponent> InventoryComponent;
+
+    UPROPERTY(VisibleAnywhere, Category="Weapon")
+    TObjectPtr<UOutbreakWeaponComponent> WeaponComponent;
+
     UPROPERTY(VisibleAnywhere, Category="Camera")
     TObjectPtr<USpringArmComponent> CameraBoom;
 
