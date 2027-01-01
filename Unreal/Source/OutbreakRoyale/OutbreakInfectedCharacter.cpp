@@ -1,4 +1,5 @@
 #include "OutbreakInfectedCharacter.h"
+#include "OutbreakInfectedAIController.h"
 #include "OutbreakHealthComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Pawn.h"
@@ -10,6 +11,7 @@ AOutbreakInfectedCharacter::AOutbreakInfectedCharacter()
     PrimaryActorTick.bCanEverTick = true;
     HealthComponent = CreateDefaultSubobject<UOutbreakHealthComponent>(TEXT("HealthComponent"));
     GetCharacterMovement()->MaxWalkSpeed = 250.0f;
+    AIControllerClass = AOutbreakInfectedAIController::StaticClass();
     AutoPossessAI = EAutoPossessAI::PlacedInWorldOrSpawned;
 }
 
