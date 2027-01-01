@@ -1,6 +1,7 @@
 #include "OutbreakRoyaleCharacter.h"
 #include "OutbreakSurvivalComponent.h"
 #include "OutbreakInventoryComponent.h"
+#include "OutbreakWeaponComponent.h"
 #include "Camera/CameraComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -14,6 +15,7 @@ AOutbreakRoyaleCharacter::AOutbreakRoyaleCharacter()
     GetCapsuleComponent()->InitCapsuleSize(42.0f, 96.0f);
     SurvivalComponent = CreateDefaultSubobject<UOutbreakSurvivalComponent>(TEXT("SurvivalComponent"));
     InventoryComponent = CreateDefaultSubobject<UOutbreakInventoryComponent>(TEXT("InventoryComponent"));
+    WeaponComponent = CreateDefaultSubobject<UOutbreakWeaponComponent>(TEXT("WeaponComponent"));
 
     CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
     CameraBoom->SetupAttachment(RootComponent);
@@ -41,6 +43,8 @@ void AOutbreakRoyaleCharacter::SetupPlayerInputComponent(UInputComponent* Player
     PlayerInputComponent->BindAxis("LookUp", this, &AOutbreakRoyaleCharacter::LookUp);
     PlayerInputComponent->BindAction("Sprint", IE_Pressed, this, &AOutbreakRoyaleCharacter::StartSprint);
     PlayerInputComponent->BindAction("Sprint", IE_Released, this, &AOutbreakRoyaleCharacter::StopSprint);
+    PlayerInputComponent->BindAction("Fire", IE_Pressed, this, &AOutbreakRoyaleCharacter::FireWeapon);
+    PlayerInputComponent->BindAction("Reload", IE_Pressed, this, &AOutbreakRoyaleCharacter::ReloadWeapon);
 }
 
 void AOutbreakRoyaleCharacter::MoveForward(float Value)
@@ -78,4 +82,14 @@ void AOutbreakRoyaleCharacter::Tick(float DeltaSeconds)
     {
         StopSprint();
     }
+}
+
+void AOutbreakRoyaleCharacter::FireWeapon()
+{
+    if (WeaponComponent) WeaponComponent->Fire();
+}
+
+void AOutbreakRoyaleCharacter::ReloadWeapon()
+{
+    if (WeaponComponent) WeaponComponent->StartReload();
 }
