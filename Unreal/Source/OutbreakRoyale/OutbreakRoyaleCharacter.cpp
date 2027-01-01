@@ -2,6 +2,7 @@
 #include "OutbreakSurvivalComponent.h"
 #include "OutbreakInventoryComponent.h"
 #include "OutbreakWeaponComponent.h"
+#include "OutbreakCombatSkillsComponent.h"
 #include "Camera/CameraComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -18,6 +19,7 @@ AOutbreakRoyaleCharacter::AOutbreakRoyaleCharacter()
     SurvivalComponent = CreateDefaultSubobject<UOutbreakSurvivalComponent>(TEXT("SurvivalComponent"));
     InventoryComponent = CreateDefaultSubobject<UOutbreakInventoryComponent>(TEXT("InventoryComponent"));
     WeaponComponent = CreateDefaultSubobject<UOutbreakWeaponComponent>(TEXT("WeaponComponent"));
+    CombatSkillsComponent = CreateDefaultSubobject<UOutbreakCombatSkillsComponent>(TEXT("CombatSkillsComponent"));
 
     CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
     CameraBoom->SetupAttachment(RootComponent);
@@ -59,6 +61,7 @@ void AOutbreakRoyaleCharacter::SetupPlayerInputComponent(UInputComponent* Player
     PlayerInputComponent->BindAction("Fire", IE_Pressed, this, &AOutbreakRoyaleCharacter::FireWeapon);
     PlayerInputComponent->BindAction("Reload", IE_Pressed, this, &AOutbreakRoyaleCharacter::ReloadWeapon);
     PlayerInputComponent->BindAction("Melee", IE_Pressed, this, &AOutbreakRoyaleCharacter::MeleeAttack);
+    PlayerInputComponent->BindAction("Dodge", IE_Pressed, this, &AOutbreakRoyaleCharacter::Dodge);
 }
 
 void AOutbreakRoyaleCharacter::MoveForward(float Value)
@@ -93,6 +96,7 @@ void AOutbreakRoyaleCharacter::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
     MeleeCooldown = FMath::Max(0.0f, MeleeCooldown - DeltaSeconds);
+    DodgeCooldown = FMath::Max(0.0f, DodgeCooldown - DeltaSeconds);
     if (GetCharacterMovement()->MaxWalkSpeed == SprintSpeed && SurvivalComponent && !SurvivalComponent->CanSprint())
     {
         StopSprint();
@@ -112,7 +116,10 @@ void AOutbreakRoyaleCharacter::ReloadWeapon()
 void AOutbreakRoyaleCharacter::MeleeAttack()
 {
     if (MeleeCooldown > 0.0f || !GetWorld()) return;
-    MeleeCooldown = MeleeAttackInterval;
+    const float AttackDamage = CombatSkillsComponent ? CombatSkillsComponent->GetUnarmedDamage() : MeleeDamage;
+    const float AttackCooldown = CombatSkillsComponent ? CombatSkillsComponent->GetUnarmedCooldown() : MeleeAttackInterval;
+    if (SurvivalComponent && !SurvivalComponent->SpendStamina(8.0f)) return;
+    MeleeCooldown = AttackCooldown;
     const FVector Start = GetActorLocation() + FVector(0.0f, 0.0f, 45.0f);
     const FVector Forward = FollowCamera ? FollowCamera->GetForwardVector() : GetActorForwardVector();
     const FVector End = Start + Forward * MeleeRange;
@@ -127,6 +134,17 @@ void AOutbreakRoyaleCharacter::MeleeAttack()
         AActor* Target = Hit.GetActor();
         if (!Target || DamagedActors.Contains(Target)) continue;
         DamagedActors.Add(Target);
-        UGameplayStatics::ApplyPointDamage(Target, MeleeDamage, Forward, Hit, GetController(), this, UDamageType::StaticClass());
+        UGameplayStatics::ApplyPointDamage(Target, AttackDamage, Forward, Hit, GetController(), this, UDamageType::StaticClass());
     }
+}
+
+void AOutbreakRoyaleCharacter::Dodge()
+{
+    if (DodgeCooldown > 0.0f || !SurvivalComponent || !GetCharacterMovement()) return;
+    const float Cost = CombatSkillsComponent ? CombatSkillsComponent->GetDodgeStaminaCost() : 24.0f;
+    if (!SurvivalComponent->SpendStamina(Cost)) return;
+    FVector Direction = GetLastMovementInputVector().GetSafeNormal();
+    if (Direction.IsNearlyZero()) Direction = -GetActorForwardVector();
+    LaunchCharacter(Direction * DodgeImpulse + FVector(0.0f, 0.0f, 90.0f), true, true);
+    DodgeCooldown = DodgeDuration + 0.35f;
 }
