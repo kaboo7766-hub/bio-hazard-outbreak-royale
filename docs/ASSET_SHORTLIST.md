@@ -1,46 +1,45 @@
 # Asset Shortlist & Acquisition Checklist
 
-This file is a sourcing plan, not a record of purchases. Verify current price, license, engine compatibility and project version on the seller page before acquiring anything.
+This is a sourcing plan, not a record of purchases. Verify current price, license, engine compatibility and mobile support before acquisition.
 
-## Priority 1 — Greybox and core gameplay
-- UE5 mannequin / animation starter content for movement and combat prototyping.
-- Modular third-person shooter or combat framework only if source access, UE5 version and replication support are explicit.
-- Basic zombie character with locomotion, hit reactions, attacks and death animations.
-- Modular hospital interior kit: corridors, patient rooms, props, doors and decals.
+## Priority 1 — Character and animation foundation
+- High-quality modular protagonist and companion characters.
+- Compatible human skeletons and animation retargeting support.
+- Locomotion, sprint, crouch, jump, landing, vault, climb and swim animations.
+- Weapon handling: aim, fire, reload, switch, melee, dodge, block and takedown.
+- Companion-specific interactions: follow, cover, revive, carry, search and contextual reactions.
+- IK, motion warping or motion-matching support if performance and licensing are appropriate.
 
-## Priority 2 — City and atmosphere
-- Post-apocalyptic urban environment with modular buildings and road pieces.
-- Metro/subway modular environment.
-- Chemical/industrial facility props and hazard materials.
-- Rain, fog, wet-surface and day/night effects with scalable settings.
+## Priority 2 — Gameplay systems
+- Third-person combat framework with clear source access and documented UE5 compatibility.
+- Survival needs, inventory, crafting, equipment durability and safehouse systems.
+- Human faction AI, companion squad AI and infected AI as separate behavior sets.
+- Interaction, mission, save/load and dialogue foundations.
 
-## Priority 3 — Characters and enemies
-- Four modular human survivor characters.
-- At least two infected archetypes plus one boss prototype.
-- Animation coverage: idle, walk, run, sprint, crouch, aim, reload, fire, melee, stagger, knockdown and death.
-
-## Search terms
-- Unreal Engine 5 modular hospital environment
-- UE5 post apocalyptic city environment
-- UE5 zombie AI behavior tree
-- UE5 replicated third person shooter framework
-- UE5 survival inventory crafting system
-- UE5 zombie mocap animation pack
-- UE5 modular realistic human characters
-- UE5 dynamic weather fog rain
+## Priority 3 — Open world
+- Modular realistic city and residential environment.
+- Forest, rural road, hills and wilderness environment.
+- Hospital, metro, industrial plant, quarantine camp and harbor kits.
+- Scalable weather, day/night, fog and wet-surface effects.
+- Vehicles and traversal assets only after the core world scale is validated.
 
 ## Evaluation checklist
-1. Explicit UE5 version support and recent update history.
-2. Blueprint and/or C++ source availability; avoid opaque binaries for core systems.
-3. Multiplayer replication: server authority, replicated variables, RPC validation and AI behavior documented.
-4. Performance: draw calls, texture sizes, shader complexity, LODs, Nanite requirements and mobile compatibility.
-5. License: permitted commercial use, redistribution restrictions and seat/team terms.
-6. Dependencies: plugins, paid packs, marketplace requirements and platform limitations.
-7. Test in a clean sample project before integrating into the main game.
+1. UE5 version support, update history and documentation.
+2. Source availability and ability to customize core systems.
+3. Animation quality, skeleton compatibility, root motion and retargeting workflow.
+4. AI performance, LODs, draw calls, shader complexity and memory use.
+5. Android/mobile compatibility: texture sizes, material cost, skeletal mesh cost and platform restrictions.
+6. Multiplayer support: server authority, replication and RPC validation.
+7. Commercial license, redistribution restrictions and team-seat terms.
+8. Test in a clean sample project before integrating into the main game.
 
-## Storefronts
-- Fab: https://www.fab.com/
-- Unreal Engine Marketplace: https://www.unrealengine.com/marketplace
-- Itch.io Game Assets: https://itch.io/game-assets
+## Search terms
+- UE5 realistic third person protagonist companion animation pack
+- UE5 motion matching locomotion vault climb
+- UE5 survival crafting inventory shelter system
+- UE5 companion squad AI behavior
+- UE5 human faction tactical AI
+- UE5 realistic open world forest city environment
+- UE5 Android optimized character and environment assets
 
-Do not buy a large all-in-one framework until its networking model and performance have been tested in a small throwaway project.
+Do not purchase a large all-in-one framework until its animation, mobile and networking behavior have been tested in a separate sample project.
