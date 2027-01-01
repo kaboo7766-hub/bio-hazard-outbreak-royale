@@ -4,6 +4,8 @@
 #include "GameFramework/Character.h"
 #include "OutbreakRoyaleCharacter.generated.h"
 
+class UOutbreakSurvivalComponent;
+
 class USpringArmComponent;
 class UCameraComponent;
 
@@ -23,6 +25,9 @@ protected:
     void LookUp(float Value);
     void StartSprint();
     void StopSprint();
+
+    UPROPERTY(VisibleAnywhere, Category="Survival")
+    TObjectPtr<UOutbreakSurvivalComponent> SurvivalComponent;
 
     UPROPERTY(VisibleAnywhere, Category="Camera")
     TObjectPtr<USpringArmComponent> CameraBoom;
