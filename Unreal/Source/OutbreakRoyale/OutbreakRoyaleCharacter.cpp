@@ -1,0 +1,57 @@
+#include "OutbreakRoyaleCharacter.h"
+#include "Camera/CameraComponent.h"
+#include "GameFramework/SpringArmComponent.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "Components/CapsuleComponent.h"
+#include "GameFramework/Controller.h"
+#include "InputCoreTypes.h"
+
+AOutbreakRoyaleCharacter::AOutbreakRoyaleCharacter()
+{
+    PrimaryActorTick.bCanEverTick = false;
+    GetCapsuleComponent()->InitCapsuleSize(42.0f, 96.0f);
+
+    CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
+    CameraBoom->SetupAttachment(RootComponent);
+    CameraBoom->TargetArmLength = 330.0f;
+    CameraBoom->bUsePawnControlRotation = true;
+    CameraBoom->bEnableCameraLag = false;
+
+    FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
+    FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
+    FollowCamera->bUsePawnControlRotation = false;
+
+    bUseControllerRotationYaw = false;
+    GetCharacterMovement()->bOrientRotationToMovement = true;
+    GetCharacterMovement()->RotationRate = FRotator(0.0f, 540.0f, 0.0f);
+    GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
+    GetCharacterMovement()->BrakingDecelerationWalking = 1800.0f;
+}
+
+void AOutbreakRoyaleCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
+{
+    Super::SetupPlayerInputComponent(PlayerInputComponent);
+    PlayerInputComponent->BindAxis("MoveForward", this, &AOutbreakRoyaleCharacter::MoveForward);
+    PlayerInputComponent->BindAxis("MoveRight", this, &AOutbreakRoyaleCharacter::MoveRight);
+    PlayerInputComponent->BindAxis("Turn", this, &AOutbreakRoyaleCharacter::Turn);
+    PlayerInputComponent->BindAxis("LookUp", this, &AOutbreakRoyaleCharacter::LookUp);
+    PlayerInputComponent->BindAction("Sprint", IE_Pressed, this, &AOutbreakRoyaleCharacter::StartSprint);
+    PlayerInputComponent->BindAction("Sprint", IE_Released, this, &AOutbreakRoyaleCharacter::StopSprint);
+}
+
+void AOutbreakRoyaleCharacter::MoveForward(float Value)
+{
+    if (Controller && FMath::Abs(Value) > KINDA_SMALL_NUMBER)
+        AddMovementInput(FRotationMatrix(FRotator(0.0f, Controller->GetControlRotation().Yaw, 0.0f)).GetUnitAxis(EAxis::X), Value);
+}
+
+void AOutbreakRoyaleCharacter::MoveRight(float Value)
+{
+    if (Controller && FMath::Abs(Value) > KINDA_SMALL_NUMBER)
+        AddMovementInput(FRotationMatrix(FRotator(0.0f, Controller->GetControlRotation().Yaw, 0.0f)).GetUnitAxis(EAxis::Y), Value);
+}
+
+void AOutbreakRoyaleCharacter::Turn(float Value) { AddControllerYawInput(Value); }
+void AOutbreakRoyaleCharacter::LookUp(float Value) { AddControllerPitchInput(Value); }
+void AOutbreakRoyaleCharacter::StartSprint() { GetCharacterMovement()->MaxWalkSpeed = SprintSpeed; }
+void AOutbreakRoyaleCharacter::StopSprint() { GetCharacterMovement()->MaxWalkSpeed = WalkSpeed; }
