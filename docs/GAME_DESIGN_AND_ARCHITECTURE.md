@@ -1,54 +1,95 @@
 # Game Design & Technical Architecture
 
-## High concept
-BIO-HAZARD: OUTBREAK ROYALE is a third-person survival horror action game set in Nova-Bridge, a quarantined coastal city controlled by Omni-Gen after the V-Strain outbreak in 2028.
+## Vision
+BIO-HAZARD: OUTBREAK ROYALE is a cinematic third-person open-world survival action-adventure. It is **not limited to zombies**. The player explores a dangerous world where infected, hostile human factions, wildlife and environmental threats create different kinds of encounters.
 
-## Approved product scope
-- Large open world: one connected city divided into streamed districts and authored points of interest.
-- Offline + online: the story and core survival loop must work without a network connection; online sessions add co-op and a separate PvPvE experience.
-- Mixed gameplay: exploration, horror, scavenging, tactical shooting, melee combat, crafting, missions, boss fights and extraction.
-- Target platforms: PC first; Android only after performance, memory and input feasibility are proven.
-- Visual direction: realistic atmosphere with scalable rendering for integrated and entry-level GPUs.
+## World and setting
+Nova-Bridge is a large coastal region in 2028 after the V-Strain disaster and the collapse of normal authority. Omni-Gen's experiments are part of the central mystery, but the wider world includes survivor communities, contested settlements, wilderness, industrial facilities and abandoned infrastructure.
 
-## Player characters
-- Captain Jack “Ghost” Vance: combat leader, rifle and knife, threat awareness.
-- Dr. Elena Rostova: field medic and scientist, healing and temporary resistance.
-- Kaito “Kage” Sato: stealth specialist, suppressed weapons and silent takedowns.
-- Zoe “Rebel” Carter: traps, scavenging and close-range weapons.
+### Planned regions
+- Nova-Bridge urban districts and residential neighborhoods.
+- Abandoned hospital and research facilities.
+- Underground metro and service tunnels.
+- Chemical plant and industrial yards.
+- Quarantine camp and survivor settlements.
+- Coastal harbor, docks and cargo areas.
+- Outskirts, forests, hills and rural roads.
 
-## World districts
-1. Abandoned Hospital — tutorial, medical supplies, first V-Strain evidence.
-2. Underground Metro — dark traversal, sound-driven threats and shortcuts.
-3. Chemical Plant — toxic V-Gas zones, environmental puzzles and crafting resources.
-4. Quarantine Camp — survivor factions, military remnants and side missions.
-5. Coastal Harbor — extraction routes, cargo yards and late-game encounters.
-6. Residential Districts — enterable buildings, resources and environmental storytelling.
+Use World Partition, Data Layers and HLODs. Build regions in stages rather than attempting the entire world at once.
 
-## Core gameplay loop
-Scout → enter a risk zone → manage noise and resources → fight or evade infected → collect evidence and supplies → complete objective → extract or return to a safehouse → upgrade equipment.
+## Main protagonist and companions
+The player controls a central protagonist. Companions travel with the protagonist, assist in combat and exploration, and can be directed or assigned roles. Initial companion concepts:
+- Captain Jack “Ghost” Vance — combat leadership, rifles and tactical awareness.
+- Dr. Elena Rostova — medical support, treatment and biological research.
+- Kaito “Kage” Sato — stealth, scouting and precision attacks.
+- Zoe “Rebel” Carter — traps, scavenging and improvised equipment.
 
-## Modes
-### Offline campaign
-Local save, AI companions/survivors and AI infected. No online dependency for core progression.
+Companions should have distinct AI behaviors, equipment, skill progression, dialogue, loyalty/relationship development and contextual animations. The player can issue simple commands such as follow, hold position, defend, attack target and regroup. Avoid making companions invulnerable or purely decorative.
+
+## Gameplay pillars
+
+### Survival
+- Health, stamina, hunger, thirst and exposure/temperature.
+- Medical treatment, infection hazards and recovery.
+- Limited carrying capacity, equipment durability and resource scarcity.
+- Safehouses, storage, rest and preparation for expeditions.
+
+### Combat and enemies
+- Firearms, melee, improvised weapons, traps and stealth takedowns.
+- Human hostile factions with different tactics and equipment.
+- Infected creatures as one enemy family, with varied behavior and threat levels.
+- Wildlife and environmental hazards where they strengthen exploration.
+- Boss and elite encounters with readable telegraphs and multiple tactics.
+
+### Exploration and world interaction
+- Traversal including sprinting, crouching, jumping, climbing, vaulting and swimming where supported by the environment.
+- Enterable buildings, searchable containers, locked areas, puzzles and environmental storytelling.
+- Dynamic weather, day/night and world encounters.
+- Vehicles are a later milestone, subject to world scale and performance.
+
+### Crafting and progression
+- Gather, salvage, craft, repair and upgrade.
+- Build or improve safehouses and defenses.
+- Skill progression for protagonist and companions.
+- Faction reputation and mission choices that affect access and outcomes.
+
+## Animation and presentation
+Target high-quality animation rather than relying on static zombie movement:
+- Full locomotion set: idle, walk, jog, sprint, crouch and directional starts/stops.
+- Traversal: jump, land, vault, climb, mantle and swim as applicable.
+- Combat: aim, fire, reload, weapon switching, melee combos, blocks, dodges, takedowns and hit reactions.
+- Survival interactions: loot, search, heal, craft, carry, revive and operate doors/objects.
+- Companion animation: follow spacing, cover, revive, assist, gestures and contextual reactions.
+- Motion matching or equivalent high-quality locomotion may be evaluated, but must be profiled on target devices.
+Use compatible skeletons, retargeting, animation montages, IK and motion warping where appropriate. Mobile uses reduced-cost animation and effects while preserving readable movement.
+
+## Game modes
+### Offline story
+Complete core story and survival gameplay without internet. AI companions and enemies, local saves and scalable world simulation.
 ### Online co-op
-Initial technical target: 2–4 players in listen-server or dedicated-server sessions. Server-authoritative health, inventory transactions, damage, AI state and mission completion.
-### PvPvE
-A separate optional mode where player squads compete while facing AI infected and world hazards. Player capacity beyond the initial co-op target is a research milestone, not a committed launch feature.
+Initial target 2–4 players. Server-authoritative combat, inventory transactions, mission state, companion/enemy ownership and pickups. Design the architecture so offline systems can run without a network session.
+### PvPvE (later)
+Optional competitive mode with rival players, human factions and infected threats. Player capacity is determined only after load testing; 100 players is exploratory, not a launch promise.
+
+## Platforms and performance
+Windows PC and Android are target platforms. PC is the first development baseline, then Android gets a dedicated profile:
+- PC: scalable Low/Medium/High settings, keyboard/mouse and controller.
+- Android: touch controls, device-tier profiles, lower memory budgets, simplified materials, reduced crowd/AI counts and carefully chosen texture sizes.
+- Do not promise identical assets, effects or frame rates on PC and mobile.
+- Profile on representative integrated-GPU PCs and Android devices before setting minimum requirements.
+- Keep ray tracing and expensive global illumination optional, never required for the minimum profile.
 
 ## Unreal architecture
-- C++ for foundational gameplay systems; Blueprint for tuning, encounter scripting and UI composition.
-- GameInstance: local profile, save selection and session orchestration.
-- GameMode: authoritative rules per offline/online mode.
-- GameState: replicated world and match state.
-- PlayerState: replicated player identity and match-level stats.
-- Character/Controller: movement, camera, input and combat requests.
-- Components: Health, Inventory, Interaction, Weapon, StatusEffects and Noise.
-- AI: perception, navigation, behavior trees/state trees and spawn director.
-- World: World Partition, Data Layers, HLOD and authored POI sublevels.
-- Networking: server authority, RPC validation, replication relevancy and bandwidth budgets.
+- C++ for reusable gameplay systems; Blueprint for tuning, encounter scripting and UI.
+- Character components: Health, Stamina, SurvivalNeeds, Inventory, Equipment, Interaction, Combat and StatusEffects.
+- Companion AI: perception, navigation, squad command interface, behavior/state trees and companion progression.
+- Enemy AI: faction-specific behavior, perception, tactical cover and encounter director.
+- SaveGame: offline profile, world state, companion state and progression.
+- World: World Partition, Data Layers, HLOD and authored POIs.
+- Networking: server authority, validated RPCs, replication relevancy and bandwidth budgets.
 
-## Performance strategy
-Start with a conservative Low profile for integrated GPUs: 720p test baseline, scalable shadows, limited effects, restrained foliage density, pooled actors and capped AI counts. Avoid requiring ray tracing, Nanite or Lumen in the minimum profile. Profile each district on real target hardware; Android requires a separate mobile content and memory budget.
+## First vertical slice
+A small but polished open area around the hospital and nearby streets, with the protagonist, one recruitable AI companion, survival resources, scavenging/crafting, human hostile enemies and infected, a basic mission, traversal and combat animation, save/load and a clear extraction or safehouse objective.
 
 ## Out of scope for the first prototype
-Full city, 100-player PvPvE, complete Android port, final cinematic assets and monetization. These depend on a validated vertical slice and performance tests.
+A complete continent-sized map, 100-player sessions, full vehicle ecosystem, every planned companion, final cinematic asset library and guaranteed simultaneous high-end visuals on PC and mobile. These require staged development and measured tests.
