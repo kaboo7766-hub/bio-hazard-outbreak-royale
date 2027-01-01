@@ -1,37 +1,37 @@
 # BIO-HAZARD: OUTBREAK ROYALE
 
-An Unreal Engine 5 third-person open-world survival horror action project set in Nova-Bridge, 2028.
+A cinematic, third-person open-world survival action-adventure set in Nova-Bridge, 2028. The game is **not a zombie-only shooter**: infected creatures are one threat among hostile human factions, wildlife/environmental hazards and rival survivors.
 
-## Approved direction
-- World size: Large, connected multi-district city.
-- Platforms: Windows PC first; Android is a later optimization/port target.
-- Modes: Offline campaign and online play.
-- Online: Co-op (initial target 2–4 players) plus a planned PvPvE mode.
-- Gameplay: Mixed survival horror, exploration, tactical gunplay, melee combat, missions, scavenging and boss encounters.
-- Visual direction: Realistic atmosphere with scalable rendering for integrated and entry-level GPUs.
+## Approved vision
+- **World:** Large open world with connected districts, wilderness, settlements, industrial sites, underground spaces and coastal areas.
+- **Gameplay:** Survival, exploration, combat, stealth, crafting, scavenging, shelter building, missions, vehicle traversal and boss encounters.
+- **Combat:** Firearms, melee, improvised weapons, traps and tactical stealth against varied enemy factions.
+- **Characters:** A central protagonist supported by recruitable AI companions with distinct skills, personalities, relationship arcs and squad commands.
+- **Animation:** High-quality locomotion, traversal, weapon handling, melee, takedowns, hit reactions, contextual interactions and cinematic companion behaviors.
+- **Modes:** Offline story with AI companions and local saves; online co-op first, with PvPvE as a later mode.
+- **Platforms:** Windows PC and Android mobile are target platforms. PC is the first production baseline; mobile gets a dedicated scalability, memory, control and content profile. Do not promise identical visual quality across devices.
 
-## Core world locations
-1. Abandoned Hospital
-2. Underground Metro
-3. Chemical Plant
-4. Quarantine Camp
-5. Coastal Harbor
-6. Residential Districts
+## Core gameplay systems
+1. Survival needs: health, stamina, hunger, thirst, temperature and infection/exposure where appropriate.
+2. Scavenging and crafting: collect materials, repair equipment, craft medicine, ammunition and tools.
+3. Shelter: establish safehouses, store resources, upgrade defenses and prepare expeditions.
+4. Combat: ranged, melee, stealth, traps, enemy awareness and tactical squad support.
+5. Companions: recruit, equip, command, heal and develop trust with AI allies.
+6. World simulation: day/night, weather, hostile zones, dynamic encounters and faction activity.
+7. Progression: character skills, equipment upgrades, story choices and faction reputation.
 
-## Development principles
-- Build and validate a playable offline vertical slice before expanding online systems.
-- Use server-authoritative replication for online gameplay.
-- Use World Partition and data-driven points of interest for the large world.
-- Keep a low-end scalability profile; do not promise frame rates before profiling real target hardware.
-- Keep third-party assets in their original licensed packages; this repository contains project code, configuration and documentation, not purchased asset payloads.
+## Initial world regions
+Nova-Bridge city, residential districts, abandoned hospital, underground metro, chemical/industrial zone, quarantine camp, harbor, outskirts and wilderness routes. These are a staged world plan; each region must be built and profiled incrementally.
 
-## Repository layout
-- `Unreal/` Unreal Engine project source and configuration.
-- `docs/` game design, architecture, asset shortlist and roadmap.
-- `Website/` companion project website.
+## Unreal project
+- Unreal Engine 5.6 target.
+- C++ gameplay foundations and Blueprint-authored content.
+- World Partition, Data Layers and HLOD for large-world streaming.
+- Scalable rendering and input profiles for PC and Android.
+- Offline-first architecture; server-authoritative networking for online sessions.
 
-## Current status
-Foundation and documentation stage. This is not yet a complete playable game. The first milestone is a hospital-blockout offline prototype with movement, one infected AI, basic combat, loot and extraction.
+## Development status
+This repository contains a starter foundation, design documents, configuration and early C++ character movement code. It is **not yet a complete playable game**. The next milestone is a polished offline vertical slice featuring the protagonist, one AI companion, a small open area, survival resources, multiple enemy types and combat/traversal animation.
 
-## Open in Unreal Engine
-Open `Unreal/OutbreakRoyale.uproject` with a compatible Unreal Engine 5 installation. Confirm the engine version and compile the C++ project before adding marketplace assets.
+## Build notes
+Open `Unreal/OutbreakRoyale.uproject` using a compatible Unreal Engine 5.6 installation. Generate project files and compile before adding content. Marketplace assets are not included; only acquire and integrate assets under their applicable licenses.
