@@ -34,6 +34,17 @@ AOutbreakRoyaleCharacter::AOutbreakRoyaleCharacter()
     GetCharacterMovement()->BrakingDecelerationWalking = 1800.0f;
 }
 
+void AOutbreakRoyaleCharacter::BeginPlay()
+{
+    Super::BeginPlay();
+    OnTakeAnyDamage.AddDynamic(this, &AOutbreakRoyaleCharacter::HandleIncomingDamage);
+}
+
+void AOutbreakRoyaleCharacter::HandleIncomingDamage(AActor* DamagedActor, float Damage, const UDamageType* DamageType, AController* InstigatedBy, AActor* DamageCauser)
+{
+    if (SurvivalComponent) SurvivalComponent->ApplyDamage(Damage);
+}
+
 void AOutbreakRoyaleCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
     Super::SetupPlayerInputComponent(PlayerInputComponent);
