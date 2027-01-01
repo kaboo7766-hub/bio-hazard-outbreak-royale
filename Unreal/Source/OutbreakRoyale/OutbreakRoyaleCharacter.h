@@ -4,7 +4,7 @@
 #include "GameFramework/Character.h"
 #include "OutbreakRoyaleCharacter.generated.h"
 
-class UOutbreakSurvivalComponent;
+class UOutbreakSurvivalComponent;\nclass UOutbreakInventoryComponent;
 
 class USpringArmComponent;
 class UCameraComponent;
