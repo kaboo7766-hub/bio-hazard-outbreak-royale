@@ -8,6 +8,8 @@
 #include "Components/CapsuleComponent.h"
 #include "GameFramework/Controller.h"
 #include "InputCoreTypes.h"
+#include "Engine/World.h"
+#include "Kismet/GameplayStatics.h"
 
 AOutbreakRoyaleCharacter::AOutbreakRoyaleCharacter()
 {
@@ -56,6 +58,7 @@ void AOutbreakRoyaleCharacter::SetupPlayerInputComponent(UInputComponent* Player
     PlayerInputComponent->BindAction("Sprint", IE_Released, this, &AOutbreakRoyaleCharacter::StopSprint);
     PlayerInputComponent->BindAction("Fire", IE_Pressed, this, &AOutbreakRoyaleCharacter::FireWeapon);
     PlayerInputComponent->BindAction("Reload", IE_Pressed, this, &AOutbreakRoyaleCharacter::ReloadWeapon);
+    PlayerInputComponent->BindAction("Melee", IE_Pressed, this, &AOutbreakRoyaleCharacter::MeleeAttack);
 }
 
 void AOutbreakRoyaleCharacter::MoveForward(float Value)
@@ -89,6 +92,7 @@ void AOutbreakRoyaleCharacter::StopSprint()
 void AOutbreakRoyaleCharacter::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
+    MeleeCooldown = FMath::Max(0.0f, MeleeCooldown - DeltaSeconds);
     if (GetCharacterMovement()->MaxWalkSpeed == SprintSpeed && SurvivalComponent && !SurvivalComponent->CanSprint())
     {
         StopSprint();
@@ -103,4 +107,26 @@ void AOutbreakRoyaleCharacter::FireWeapon()
 void AOutbreakRoyaleCharacter::ReloadWeapon()
 {
     if (WeaponComponent) WeaponComponent->StartReload();
+}
+
+void AOutbreakRoyaleCharacter::MeleeAttack()
+{
+    if (MeleeCooldown > 0.0f || !GetWorld()) return;
+    MeleeCooldown = MeleeAttackInterval;
+    const FVector Start = GetActorLocation() + FVector(0.0f, 0.0f, 45.0f);
+    const FVector Forward = FollowCamera ? FollowCamera->GetForwardVector() : GetActorForwardVector();
+    const FVector End = Start + Forward * MeleeRange;
+    FCollisionQueryParams Params(SCENE_QUERY_STAT(PlayerMelee), false, this);
+    TArray<FHitResult> Hits;
+    const FCollisionShape Shape = FCollisionShape::MakeSphere(MeleeRadius);
+    const bool bHit = GetWorld()->SweepMultiByChannel(Hits, Start, End, FQuat::Identity, ECC_Pawn, Shape, Params);
+    if (!bHit) return;
+    TSet<AActor*> DamagedActors;
+    for (const FHitResult& Hit : Hits)
+    {
+        AActor* Target = Hit.GetActor();
+        if (!Target || DamagedActors.Contains(Target)) continue;
+        DamagedActors.Add(Target);
+        UGameplayStatics::ApplyPointDamage(Target, MeleeDamage, Forward, Hit, GetController(), this, UDamageType::StaticClass());
+    }
 }
