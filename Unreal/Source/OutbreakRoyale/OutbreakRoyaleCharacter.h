@@ -35,6 +35,9 @@ protected:
     void ReloadWeapon();
     void MeleeAttack();
     void Dodge();
+    void StartBlock();
+    void StopBlock();
+    bool IsBlockingFrom(AActor* DamageCauser) const;
     float MeleeCooldown = 0.0f;
 
     UPROPERTY(EditDefaultsOnly, Category="Combat|Melee")
@@ -50,6 +53,11 @@ protected:
     UPROPERTY(EditDefaultsOnly, Category="Combat|Dodge")
     float DodgeDuration = 0.28f;
     float DodgeCooldown = 0.0f;
+    bool bIsBlocking = false;
+    UPROPERTY(EditDefaultsOnly, Category="Combat|Defense", meta=(ClampMin="0.0", ClampMax="1.0"))
+    float BlockDamageMultiplier = 0.35f;
+    UPROPERTY(EditDefaultsOnly, Category="Combat|Defense", meta=(ClampMin="0.0"))
+    float BlockStaminaCostPerHit = 6.0f;
 
     UPROPERTY(VisibleAnywhere, Category="Survival")
     TObjectPtr<UOutbreakSurvivalComponent> SurvivalComponent;
