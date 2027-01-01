@@ -7,6 +7,7 @@
 class UOutbreakSurvivalComponent;
 class UOutbreakInventoryComponent;
 class UOutbreakWeaponComponent;
+class UOutbreakCombatSkillsComponent;
 
 class USpringArmComponent;
 class UCameraComponent;
@@ -33,6 +34,7 @@ protected:
     void FireWeapon();
     void ReloadWeapon();
     void MeleeAttack();
+    void Dodge();
     float MeleeCooldown = 0.0f;
 
     UPROPERTY(EditDefaultsOnly, Category="Combat|Melee")
@@ -43,6 +45,11 @@ protected:
     float MeleeRadius = 48.0f;
     UPROPERTY(EditDefaultsOnly, Category="Combat|Melee")
     float MeleeAttackInterval = 0.75f;
+    UPROPERTY(EditDefaultsOnly, Category="Combat|Dodge")
+    float DodgeImpulse = 720.0f;
+    UPROPERTY(EditDefaultsOnly, Category="Combat|Dodge")
+    float DodgeDuration = 0.28f;
+    float DodgeCooldown = 0.0f;
 
     UPROPERTY(VisibleAnywhere, Category="Survival")
     TObjectPtr<UOutbreakSurvivalComponent> SurvivalComponent;
@@ -52,6 +59,9 @@ protected:
 
     UPROPERTY(VisibleAnywhere, Category="Weapon")
     TObjectPtr<UOutbreakWeaponComponent> WeaponComponent;
+
+    UPROPERTY(VisibleAnywhere, Category="Combat|Skills")
+    TObjectPtr<UOutbreakCombatSkillsComponent> CombatSkillsComponent;
 
     UPROPERTY(VisibleAnywhere, Category="Camera")
     TObjectPtr<USpringArmComponent> CameraBoom;
