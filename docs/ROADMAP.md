@@ -13,7 +13,7 @@
 - Add scavenging, simple crafting, healing and safehouse storage.
 - Add one human enemy archetype and one infected archetype.
 - Implement firearm and melee combat with hit reactions and animation feedback.
-- Add one short mission, local save/load and a playable start-to-finish loop.\n- Add a title/pause settings menu with graphics presets and per-category controls.
+- Add one short mission, local save/load and a playable start-to-finish loop.\n- Add a title/pause settings menu with graphics presets and per-category controls.\n- Add full-screen map, minimap, compass, selectable waypoint and NavMesh route guidance.
 
 **Exit criteria:** a stable 10–20 minute offline experience with companion behavior, survival, exploration and varied combat. Test on a real PC target and record performance.
 
