@@ -1,5 +1,6 @@
 #include "OutbreakRoyaleCharacter.h"
-#include "OutbreakSurvivalComponent.h"\n#include "OutbreakInventoryComponent.h"
+#include "OutbreakSurvivalComponent.h"
+#include "OutbreakInventoryComponent.h"
 #include "Camera/CameraComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -11,7 +12,8 @@ AOutbreakRoyaleCharacter::AOutbreakRoyaleCharacter()
 {
     PrimaryActorTick.bCanEverTick = true;
     GetCapsuleComponent()->InitCapsuleSize(42.0f, 96.0f);
-    SurvivalComponent = CreateDefaultSubobject<UOutbreakSurvivalComponent>(TEXT("SurvivalComponent"));\n    InventoryComponent = CreateDefaultSubobject<UOutbreakInventoryComponent>(TEXT("InventoryComponent"));
+    SurvivalComponent = CreateDefaultSubobject<UOutbreakSurvivalComponent>(TEXT("SurvivalComponent"));
+    InventoryComponent = CreateDefaultSubobject<UOutbreakInventoryComponent>(TEXT("InventoryComponent"));
 
     CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
     CameraBoom->SetupAttachment(RootComponent);
