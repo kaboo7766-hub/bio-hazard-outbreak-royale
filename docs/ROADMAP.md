@@ -51,3 +51,9 @@
 
 ## Definition of done
 Every milestone must build from a clean checkout, be tested on declared hardware, include reproducible test steps and disclose known issues. Do not commit purchased asset payloads unless their license permits it.
+
+
+## Combat Defense Phase 08
+- Player frontal blocking with stamina cost and damage reduction.
+- Configure the `Block` input action in Unreal.
+- Next: parry timing, grapple escape, weapon disarm/drop reactions, and combat animations.
