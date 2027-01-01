@@ -1,4 +1,5 @@
 #include "OutbreakRoyaleCharacter.h"
+#include "OutbreakSurvivalComponent.h"
 #include "Camera/CameraComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -10,6 +11,7 @@ AOutbreakRoyaleCharacter::AOutbreakRoyaleCharacter()
 {
     PrimaryActorTick.bCanEverTick = false;
     GetCapsuleComponent()->InitCapsuleSize(42.0f, 96.0f);
+    SurvivalComponent = CreateDefaultSubobject<UOutbreakSurvivalComponent>(TEXT("SurvivalComponent"));
 
     CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
     CameraBoom->SetupAttachment(RootComponent);
@@ -53,5 +55,8 @@ void AOutbreakRoyaleCharacter::MoveRight(float Value)
 
 void AOutbreakRoyaleCharacter::Turn(float Value) { AddControllerYawInput(Value); }
 void AOutbreakRoyaleCharacter::LookUp(float Value) { AddControllerPitchInput(Value); }
-void AOutbreakRoyaleCharacter::StartSprint() { GetCharacterMovement()->MaxWalkSpeed = SprintSpeed; }
+void AOutbreakRoyaleCharacter::StartSprint()
+{
+    if (SurvivalComponent && SurvivalComponent->CanSprint()) GetCharacterMovement()->MaxWalkSpeed = SprintSpeed;
+}
 void AOutbreakRoyaleCharacter::StopSprint() { GetCharacterMovement()->MaxWalkSpeed = WalkSpeed; }
