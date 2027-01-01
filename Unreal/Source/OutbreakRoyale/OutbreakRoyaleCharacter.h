@@ -19,6 +19,7 @@ public:
 
 protected:
     virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
+    virtual void Tick(float DeltaSeconds) override;
     void MoveForward(float Value);
     void MoveRight(float Value);
     void Turn(float Value);
