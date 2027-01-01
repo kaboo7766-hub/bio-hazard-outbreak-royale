@@ -24,7 +24,15 @@ void UOutbreakSurvivalComponent::TickComponent(float DeltaTime, ELevelTick TickT
     const float OldStamina = Stamina;
     Hunger = FMath::Max(0.0f, Hunger - HungerLossPerMinute * DeltaTime / 60.0f);
     Thirst = FMath::Max(0.0f, Thirst - ThirstLossPerMinute * DeltaTime / 60.0f);
-    Stamina = FMath::Min(100.0f, Stamina + StaminaRegenPerSecond * DeltaTime);
+    if (bIsSprinting)
+    {
+        Stamina = FMath::Max(0.0f, Stamina - SprintStaminaDrainPerSecond * DeltaTime);
+        if (Stamina <= 0.0f) bIsSprinting = false;
+    }
+    else
+    {
+        Stamina = FMath::Min(100.0f, Stamina + StaminaRegenPerSecond * DeltaTime);
+    }
 
     if (Hunger <= 0.0f) Health = FMath::Max(0.0f, Health - StarvationDamagePerSecond * DeltaTime);
     if (Thirst <= 0.0f) Health = FMath::Max(0.0f, Health - DehydrationDamagePerSecond * DeltaTime);
@@ -74,4 +82,9 @@ void UOutbreakSurvivalComponent::SetSurvivalRates(float NewHungerLossPerMinute, 
 {
     HungerLossPerMinute = FMath::Max(0.0f, NewHungerLossPerMinute);
     ThirstLossPerMinute = FMath::Max(0.0f, NewThirstLossPerMinute);
+}
+
+void UOutbreakSurvivalComponent::SetSprinting(bool bNewSprinting)
+{
+    bIsSprinting = bNewSprinting && CanSprint();
 }
