@@ -32,6 +32,17 @@ protected:
     void StopSprint();
     void FireWeapon();
     void ReloadWeapon();
+    void MeleeAttack();
+    float MeleeCooldown = 0.0f;
+
+    UPROPERTY(EditDefaultsOnly, Category="Combat|Melee")
+    float MeleeDamage = 35.0f;
+    UPROPERTY(EditDefaultsOnly, Category="Combat|Melee")
+    float MeleeRange = 175.0f;
+    UPROPERTY(EditDefaultsOnly, Category="Combat|Melee")
+    float MeleeRadius = 48.0f;
+    UPROPERTY(EditDefaultsOnly, Category="Combat|Melee")
+    float MeleeAttackInterval = 0.75f;
 
     UPROPERTY(VisibleAnywhere, Category="Survival")
     TObjectPtr<UOutbreakSurvivalComponent> SurvivalComponent;
