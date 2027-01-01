@@ -35,6 +35,8 @@ public:
     UFUNCTION(BlueprintCallable, Category="Survival")
     bool SpendStamina(float Amount);
     UFUNCTION(BlueprintCallable, Category="Survival")
+    void SetSprinting(bool bNewSprinting);
+    UFUNCTION(BlueprintCallable, Category="Survival")
     void RestoreStamina(float Amount);
     UFUNCTION(BlueprintCallable, Category="Survival")
     void ConsumeFood(float HungerRestore, float ThirstRestore);
@@ -60,6 +62,9 @@ private:
     float ThirstLossPerMinute = 1.2f;
     UPROPERTY(EditAnywhere, Category="Survival|Rates", meta=(ClampMin="0.0"))
     float StaminaRegenPerSecond = 18.0f;
+    UPROPERTY(EditAnywhere, Category="Survival|Rates", meta=(ClampMin="0.0"))
+    float SprintStaminaDrainPerSecond = 22.0f;
+    bool bIsSprinting = false;
     UPROPERTY(EditAnywhere, Category="Survival|Rates", meta=(ClampMin="0.0"))
     float StarvationDamagePerSecond = 0.5f;
     UPROPERTY(EditAnywhere, Category="Survival|Rates", meta=(ClampMin="0.0"))
