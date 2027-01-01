@@ -22,6 +22,8 @@ public:
 protected:
     virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
     virtual void Tick(float DeltaSeconds) override;
+    virtual void BeginPlay() override;
+    UFUNCTION() void HandleIncomingDamage(AActor* DamagedActor, float Damage, const UDamageType* DamageType, AController* InstigatedBy, AActor* DamageCauser);
     void MoveForward(float Value);
     void MoveRight(float Value);
     void Turn(float Value);
